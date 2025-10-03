@@ -20,12 +20,7 @@ export default function App() {
 function TodoList({ todos, setTodos }) {
   function handleToggleTodo(todo) {
     const updatedTodos = todos.map((t) =>
-      t.id === todo.id
-        ? {
-            ...t,
-            done: !t.done
-          }
-        : t
+      t.id === todo.id ? { ...t, done: !t.done } : t
     );
     setTodos(updatedTodos);
   }
@@ -39,9 +34,8 @@ function TodoList({ todos, setTodos }) {
       {todos.map((todo) => (
         <li
           onDoubleClick={() => handleToggleTodo(todo)}
-          style={{
-            textDecoration: todo.done ? "line-through" : ""
-          }}
+          className={todo.done ? "completed" : ""}
+          style={{ textDecoration: todo.done ? "line-through" : "" }}
           key={todo.id}
         >
           {todo.text}
@@ -56,9 +50,7 @@ function DeleteTodo({ todo, setTodos }) {
   function handleDeleteTodo() {
     const confirmed = window.confirm("Do you want to delete this?");
     if (confirmed) {
-      setTodos((prevTodos) => {
-        return prevTodos.filter((t) => t.id !== todo.id);
-      });
+      setTodos((prevTodos) => prevTodos.filter((t) => t.id !== todo.id));
     }
   }
 
@@ -66,12 +58,7 @@ function DeleteTodo({ todo, setTodos }) {
     <span
       onClick={handleDeleteTodo}
       role="button"
-      style={{
-        color: "red",
-        fontWeight: "bold",
-        marginLeft: 10,
-        cursor: "pointer"
-      }}
+      style={{ color: "red", fontWeight: "bold", marginLeft: 10, cursor: "pointer" }}
     >
       x
     </span>
@@ -85,14 +72,13 @@ function AddTodo({ setTodos }) {
     event.preventDefault();
     const text = event.target.elements.addTodo.value;
 
-    const todo = {
-      id: Math.random(),
-      text,
-      done: false
-    };
-    setTodos((prevTodos) => {
-      return prevTodos.concat(todo);
-    });
+    if (!text) {
+      alert("You must enter a todo text.");
+      return;
+    }
+
+    const todo = { id: Math.random(), text, done: false };
+    setTodos((prevTodos) => prevTodos.concat(todo));
     inputRef.current.value = "";
   }
 
